@@ -1,0 +1,112 @@
+<div class="container-wrapper">
+  <!-- Header -->
+  <header class="header-section">
+    <div class="header-content">
+      <h1 class="main-title">🏠 Control de Luces</h1>
+      <p class="subtitle">Sistema de iluminación inteligente</p>
+    </div>
+  </header>
+
+  <!-- Controles principales -->
+  <div class="controls-grid">
+    <!-- LED 1: Habitación Pequeña -->
+    <div class="light-card" [class.light-on]="estadoLed1()">
+      <div class="card-header">
+        <h2 class="room-name">🛏️ Habitación Pequeña</h2>
+        <span class="status-badge" [class.badge-on]="estadoLed1()">{{ estadoLed1() ? 'ENCENDIDA' : 'APAGADA' }}</span>
+      </div>
+      
+      <div class="card-body">
+        <div class="toggle-switch-wrapper">
+          <button class="toggle-switch" 
+                  [class.active]="estadoLed1()" 
+                  (click)="estadoLed1() ? apagar1() : encender1()">
+            <span class="toggle-circle"></span>
+          </button>
+        </div>
+        
+        <div class="button-group">
+          <button (click)="encender1()" class="btn btn-on">ENCENDER</button>
+          <button (click)="apagar1()" class="btn btn-off">APAGAR</button>
+        </div>
+      </div>
+      
+      <div class="timer-section">
+        <label>Temporizador (segundos)</label>
+        <div class="timer-input-group">
+          <input #secInput1 type="number" min="1" max="300" placeholder="60" class="timer-input" />
+          <button (click)="encender1WithDelay(secInput1.value)" class="btn btn-timer">⏱️ Activar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LED 2: Baño -->
+    <div class="light-card" [class.light-on]="estadoLed2()">
+      <div class="card-header">
+        <h2 class="room-name">🚿 Baño</h2>
+        <span class="status-badge" [class.badge-on]="estadoLed2()">{{ estadoLed2() ? 'ENCENDIDA' : 'APAGADA' }}</span>
+      </div>
+      
+      <div class="card-body">
+        <div class="toggle-switch-wrapper">
+          <button class="toggle-switch" 
+                  [class.active]="estadoLed2()" 
+                  (click)="estadoLed2() ? apagar2() : encender2()">
+            <span class="toggle-circle"></span>
+          </button>
+        </div>
+        
+        <div class="button-group">
+          <button (click)="encender2()" class="btn btn-on">ENCENDER</button>
+          <button (click)="apagar2()" class="btn btn-off">APAGAR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LED 3: Habitación Grande -->
+    <div class="light-card" [class.light-on]="estadoLed3()">
+      <div class="card-header">
+        <h2 class="room-name">🛏️ Habitación Grande</h2>
+        <span class="status-badge" [class.badge-on]="estadoLed3()">{{ estadoLed3() ? 'ENCENDIDA' : 'APAGADA' }}</span>
+      </div>
+      
+      <div class="card-body">
+        <div class="toggle-switch-wrapper">
+          <button class="toggle-switch" 
+                  [class.active]="estadoLed3()" 
+                  (click)="estadoLed3() ? apagar3() : encender3()">
+            <span class="toggle-circle"></span>
+          </button>
+        </div>
+        
+        <div class="button-group">
+          <button (click)="encender3()" class="btn btn-on">ENCENDER</button>
+          <button (click)="apagar3()" class="btn btn-off">APAGAR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LED 4: Sala con Comedor -->
+    <div class="light-card" [class.light-on]="estadoLed4()">
+      <div class="card-header">
+        <h2 class="room-name">🛋️ Sala con Comedor</h2>
+        <span class="status-badge" [class.badge-on]="estadoLed4()">{{ estadoLed4() ? 'ENCENDIDA' : 'APAGADA' }}</span>
+      </div>
+      
+      <div class="card-body">
+        <div class="toggle-switch-wrapper">
+          <button class="toggle-switch" 
+                  [class.active]="estadoLed4()" 
+                  (click)="estadoLed4() ? apagar4() : encender4()">
+            <span class="toggle-circle"></span>
+          </button>
+        </div>
+        
+        <div class="button-group">
+          <button (click)="encender4()" class="btn btn-on">ENCENDER</button>
+          <button (click)="apagar4()" class="btn btn-off">APAGAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
